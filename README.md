@@ -1,4 +1,4 @@
-# raphAI-el-FOSS
+# raphAI-el v0.1
 
 > 100% free, open-source, self-hosted voice assistant. No Twilio, no Deepgram, no ElevenLabs, no Gemini/Claude/GPT. No API keys. No cloud dependencies.
 

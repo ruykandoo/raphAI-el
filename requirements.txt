@@ -1,0 +1,41 @@
+#
+# raphAI-el-FOSS — 100% Free & Open Source Stack
+# No Twilio, no Deepgram, no ElevenLabs, no Gemini/Claude/GPT
+#
+
+# Core web framework
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-multipart
+websockets
+aiohttp
+python-dotenv
+
+# Workflow engine (FOSS — MIT license)
+langgraph
+
+# Telephony: Asterisk ARI client
+requests
+
+# Database & cache (FOSS)
+sqlalchemy
+psycopg2-binary
+redis
+
+# STT: Faster-Whisper (local, CTranslate2)
+faster-whisper
+
+# TTS: Piper (local, ONNX)
+piper-tts
+
+# Audio processing
+numpy
+pydub
+pycryptodome
+
+# Testing
+pytest
+pytest-asyncio
+httpx

@@ -1,0 +1,130 @@
+# raphAI-el-FOSS
+
+> 100% free, open-source, self-hosted voice assistant. No Twilio, no Deepgram, no ElevenLabs, no Gemini/Claude/GPT. No API keys. No cloud dependencies.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-supported-blue)](https://docs.docker.com/compose/)
+
+## Overview
+
+**raphAI-el-FOSS** is a fully self-hosted, privacy-respecting personal voice assistant that runs entirely on free/open-source software. It replaces every paid cloud service with a local FOSS equivalent:
+
+| Paid service | raphAI-el-FOSS replacement |
+|---|---|
+| Twilio / Telnyx | Self-hosted Asterisk PBX |
+| Deepgram Nova-2 | Faster-Whisper (local STT) |
+| ElevenLabs / Cartesia | Piper TTS (local) |
+| Gemini / Claude / GPT-4o | Ollama + Llama 3.2 (local LLM) |
+| Tailscale | WireGuard (+ optional Headscale) |
+| LangChain bloat | LangGraph only (lean, MIT-licensed) |
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│  CALLER (SIP softphone)                                     │
+└──────────────┬──────────────────────────────────────────────┘
+               │ SIP / RTP (UDP 5060 / 10000-10010)
+               ▼
+┌─────────────────────────────────────────────────────────────┐
+│  ASTERISK (self-hosted PBX)  ← replaces Twilio              │
+│  - chan_pjsip, res_ari, res_stasis                          │
+└──────────────┬──────────────────────────────────────────────┘
+               │ WebSocket / HTTP (ARI)
+               ▼
+┌─────────────────────────────────────────────────────────────┐
+│  raphAI-el-FOSS APP (FastAPI, port 8000)                    │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │
+│  │  STT        │  │  LLM        │  │  TTS            │   │
+│  │ Faster-Whisper│→│ Ollama      │→│ Piper           │   │
+│  │   (local)   │  │ Llama 3.2   │  │   (local)       │   │
+│  └─────────────┘  └─────────────┘  └─────────────────┘   │
+│  LangGraph workflow + Redis call state + PostgreSQL memory │
+└──────────────┬──────────────────────────────────────────────┘
+               │ RPC over WireGuard (HMAC-signed)
+               ▼
+┌─────────────────────────────────────────────────────────────┐
+│  DEVICE DAEMON (systemd, port 8443)                         │
+│  - Wake-on-LAN, screen unlock, app launch, system stats     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+## Quick start
+
+```bash
+# Clone the repo
+git clone https://github.com/ruykandoo/raphAI-el.git
+cd raphAI-el
+
+# Configure environment
+cp .env.example .env
+# Edit .env if you want to change WoL MAC, PIN, session ID, etc.
+
+# Start all infrastructure
+docker compose up -d
+
+# Wait for healthy containers
+docker compose ps
+
+# Pull the Ollama model (first run only)
+docker compose exec ollama ollama pull llama3.2:3b
+
+# Download a Piper voice model
+docker compose exec piper sh -c "curl -L -o /root/.local/share/piper/en_US-lessac-medium.onnx \
+  https://github.com/rhasspy/piper/releases/download/v0.1.0/en_US-lessac-medium.onnx"
+
+# Verify
+curl http://localhost:8000/health
+
+# Run tests
+pip install -r requirements.txt
+pytest tests/ -v
+```
+
+## Prerequisites
+
+- Docker + Docker Compose
+- NVIDIA GPU (optional — Whisper/Ollama work on CPU too, just slower)
+- ~8 GB RAM minimum (16 GB recommended)
+
+## Documentation
+
+- **[RUN.md](RUN.md)** — Detailed run & check guide, including SIP softphone setup and device daemon installation
+- **[Dockerfile](Dockerfile)** — FastAPI app container build
+- **[docker-compose.yml](docker-compose.yml)** — Full infrastructure orchestration
+
+## Project structure
+
+```
+raphAI-el/
+├── README.md              # This file
+├── RUN.md                 # Detailed run & check guide
+├── Dockerfile             # App container
+├── docker-compose.yml     # Infrastructure orchestration
+├── requirements.txt       # Python dependencies
+├── .env.example           # Environment template
+├── .gitignore             # Git ignore rules
+├── LICENSE                # MIT License
+├── config/
+│   └── asterisk/          # Asterisk PBX configuration
+├── src/
+│   ├── server/            # FastAPI app (STT → LLM → TTS pipeline)
+│   ├── agent/             # LangGraph workflow + intent classification
+│   ├── stt/               # Faster-Whisper STT engine
+│   ├── tts/               # Piper TTS engine
+│   └── daemon/            # Device daemon (WoL, unlock, RPC)
+└── tests/                 # Test suite
+```
+
+## License
+
+MIT License. See [LICENSE](LICENSE) for details.
+
+## Contributing
+
+Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+
+---
+
+**raphAI-el-FOSS** — Your voice, your data, your infrastructure.

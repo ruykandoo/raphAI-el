@@ -1,0 +1,140 @@
+services:
+  # --- PostgreSQL + pgvector (memory store) ---
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: raphAI-el-db
+    environment:
+      POSTGRES_USER: raphael
+      POSTGRES_PASSWORD: raphAI-el
+      POSTGRES_DB: raphael
+    ports:
+      - "5432:5432"
+    volumes:
+      - raphAI-el_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U raphael -d raphael"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Redis (call state cache) ---
+  redis:
+    image: redis:7-alpine
+    container_name: raphAI-el-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - raphAI-el_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Ollama (local LLM) ---
+  ollama:
+    image: ollama/ollama:latest
+    container_name: raphAI-el-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - raphAI-el_ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+    # GPU is optional — uncomment the deploy block below if you have an NVIDIA GPU:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  # --- Piper TTS (local TTS server) ---
+  piper:
+    image: ghcr.io/rhasspy/piper:latest
+    container_name: raphAI-el-piper
+    ports:
+      - "5000:5000"
+    volumes:
+      - raphAI-el_piper_models:/root/.local/share/piper
+    environment:
+      - PIPER_HOST=0.0.0.0
+      - PIPER_PORT=5000
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- Asterisk (FOSS PBX, replaces Twilio) ---
+  asterisk:
+    image: asterisk:20
+    container_name: raphAI-el-asterisk
+    ports:
+      - "5060:5060/udp"   # SIP
+      - "5060:5060/tcp"   # SIP TCP
+      - "8088:8088"       # ARI HTTP
+      - "10000-10010:10000-10010/udp"  # RTP audio
+    volumes:
+      - ./config/asterisk:/etc/asterisk:ro
+      - raphAI-el_asterisk_recordings:/var/spool/asterisk/recordings
+    depends_on:
+      - raphAI-el-app
+    healthcheck:
+      test: ["CMD", "asterisk", "-rx", "core show version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # --- JARVIS Application (FastAPI) ---
+  raphAI-el-app:
+    build: .
+    container_name: raphAI-el-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ASTERISK_HOST=asterisk
+      - ASTERISK_PORT=8088
+      - ASTERISK_USERNAME=raphAI-el
+      - ASTERISK_PASSWORD=changeme
+      - WHISPER_MODEL=base
+      - WHISPER_COMPUTE_TYPE=int8
+      - WHISPER_DEVICE=cpu
+      - PIPER_HOST=piper
+      - PIPER_PORT=5000
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=llama3.2:3b
+      - DATABASE_URL=postgresql://raphael:raphAI-el@db:5432/raphael
+      - REDIS_URL=redis://redis:6379/0
+      - CALLER_WHITELIST=+15550001111,+15550002222
+      - VOICE_PIN=1234
+      - DAEMON_SHARED_SECRET=changeme-secret
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      piper:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  raphAI-el_db_data:
+  raphAI-el_redis_data:
+  raphAI-el_ollama_data:
+  raphAI-el_piper_models:
+  raphAI-el_asterisk_recordings:

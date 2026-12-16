@@ -1,0 +1,19 @@
+[Unit]
+Description=raphAI-el-FOSS Device Daemon
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# User=<your-username>  # Uncomment and set your username (systemd does not support %s here)
+WorkingDirectory=/home/ruykandoo/projects/raphAI-el
+ExecStart=/usr/bin/python3 -m src.daemon.main
+Restart=on-failure
+RestartSec=5
+Environment=DAEMON_SHARED_SECRET=changeme-secret
+Environment=WOUL_BROADCAST_IP=192.168.1.255
+Environment=WOUL_MAC=AA:BB:CC:DD:EE:FF
+Environment=WORKSTATION_SESSION_ID=1
+
+[Install]
+WantedBy=multi-user.target

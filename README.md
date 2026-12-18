@@ -1,4 +1,4 @@
-# raphAI-el
+# raphAI-el v0.2
 
 > Self-hosted personal voice assistant for Android. Calendar reminders, busy-mode auto-reply, and integrated call management.
 
@@ -127,4 +127,8 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 
 ---
 
+<<<<<<< HEAD
 **raphAI-el** — Your voice, your data, your infrastructure.
+=======
+**raphAI-el-FOSS** — Your voice, your data, your infrastructure.
+>>>>>>> 05edd0a8938d06eb12601d89adbdf6dbcba43b78

@@ -54,4 +54,8 @@ local.properties
 .idea/
 *.iml
 **/build/**
-**/.gradle/**
+**/.gradle**
+
+# Local tracking files (not for GitHub)
+mobile-app/CHANGELOG.txt
+mobile-app/PHASES_CHECKLIST.md

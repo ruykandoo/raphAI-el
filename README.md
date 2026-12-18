@@ -1,6 +1,6 @@
-# raphAI-el-FOSS
+# raphAI-el
 
-> 100% free, open-source, self-hosted voice assistant. No Twilio, no Deepgram, no ElevenLabs, no Gemini/Claude/GPT. No API keys. No cloud dependencies.
+> Self-hosted personal voice assistant for Android. Calendar reminders, busy-mode auto-reply, and integrated call management.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
@@ -8,9 +8,9 @@
 
 ## Overview
 
-**raphAI-el-FOSS** is a fully self-hosted, privacy-respecting personal voice assistant that runs entirely on free/open-source software. It replaces every paid cloud service with a local FOSS equivalent:
+**raphAI-el** is a personal voice assistant for Android with calendar reminders, busy-mode auto-reply, and integrated call management.
 
-| Paid service | raphAI-el-FOSS replacement |
+| Paid service | raphAI-el replacement |
 |---|---|
 | Twilio / Telnyx | Self-hosted Asterisk PBX |
 | Deepgram Nova-2 | Faster-Whisper (local STT) |
@@ -34,7 +34,7 @@
                │ WebSocket / HTTP (ARI)
                ▼
 ┌─────────────────────────────────────────────────────────────┐
-│  raphAI-el-FOSS APP (FastAPI, port 8000)                    │
+│  raphAI-el APP (FastAPI, port 8000)                    │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │
 │  │  STT        │  │  LLM        │  │  TTS            │   │
 │  │ Faster-Whisper│→│ Ollama      │→│ Piper           │   │
@@ -127,4 +127,4 @@ Pull requests are welcome. For major changes, please open an issue first to disc
 
 ---
 
-**raphAI-el-FOSS** — Your voice, your data, your infrastructure.
+**raphAI-el** — Your voice, your data, your infrastructure.

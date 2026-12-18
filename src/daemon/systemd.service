@@ -1,5 +1,5 @@
 [Unit]
-Description=raphAI-el-FOSS Device Daemon
+Description=raphAI-el Device Daemon
 After=network-online.target
 Wants=network-online.target
 

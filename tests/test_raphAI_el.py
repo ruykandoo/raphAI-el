@@ -1,4 +1,4 @@
-"""Tests for JARVIS-FOSS core components."""
+"""Tests for JARVIS core components."""
 
 import pytest
 import asyncio

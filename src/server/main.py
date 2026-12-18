@@ -1,4 +1,4 @@
-"""JARVIS-FOSS Voice Gateway — FastAPI entry point.
+"""JARVIS Voice Gateway — FastAPI entry point.
 
 Replaces Twilio with self-hosted Asterisk ARI.
 Replaces cloud STT/TTS/LLM with local Faster-Whisper + Piper + Ollama.
@@ -42,7 +42,7 @@ async def lifespan(app: FastAPI):
     await call_state_cache.close()
 
 
-app = FastAPI(title="JARVIS-FOSS Voice Gateway", lifespan=lifespan)
+app = FastAPI(title="JARVIS Voice Gateway", lifespan=lifespan)
 
 
 @app.get("/health")

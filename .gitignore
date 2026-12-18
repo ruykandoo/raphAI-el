@@ -43,3 +43,15 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Android / Gradle build artifacts
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+local.properties
+.idea/
+*.iml
+**/build/**
+**/.gradle/**

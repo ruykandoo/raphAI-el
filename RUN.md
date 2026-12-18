@@ -1,4 +1,4 @@
-# raphAI-el-FOSS — How to Run & Check
+# raphAI-el — How to Run & Check
 
 100% free, open-source, self-hosted. No Twilio, no Deepgram, no ElevenLabs, no Gemini/Claude/GPT.
 No API keys. No cloud dependencies. Everything runs locally or on your own VPS.
@@ -44,7 +44,7 @@ This starts:
 - **Ollama** (local LLM) on port 11434
 - **Piper TTS** (local text-to-speech) on port 5000
 - **Asterisk** (self-hosted PBX, replaces Twilio) on ports 5060 (SIP) + 8088 (ARI)
-- **raphAI-el-FOSS app** (FastAPI) on port 8000
+- **raphAI-el app** (FastAPI) on port 8000
 
 Wait for all containers to be healthy:
 
@@ -143,7 +143,7 @@ python -m src.daemon.main
 
 The daemon listens on port 8443 (over WireGuard only — no public ports).
 
-**WireGuard setup (FOSS replacement for Tailscale):**
+**WireGuard setup (replacement for Tailscale):**
 - Install WireGuard on both server and workstation
 - Generate keypairs: `wg genkey | tee privatekey | wg pubkey > publickey`
 - Configure `/etc/wireguard/wg0.conf` on both ends
@@ -166,7 +166,7 @@ The daemon listens on port 8443 (over WireGuard only — no public ports).
                │ WebSocket / HTTP (ARI)
                ▼
 ┌─────────────────────────────────────────────────────────────┐
-│  JARVIS-FOSS APP (FastAPI, port 8000)                       │
+│  raphAI-el APP (FastAPI, port 8000)                       │
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐   │
 │  │  STT        │  │  LLM        │  │  TTS            │   │
 │  │ Faster-Whisper│→│ Ollama      │→│ Piper           │   │
@@ -207,4 +207,4 @@ The daemon listens on port 8443 (over WireGuard only — no public ports).
 
 - Your VPS / server electricity (you already pay for this)
 - A phone number/DID if you want external PSTN calls (use a cheap VoIP provider or a GSM gateway)
-- Nothing else — every software component is FOSS
+- Nothing else — every software component is included

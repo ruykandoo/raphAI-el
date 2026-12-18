@@ -1,4 +1,4 @@
-"""JARVIS-FOSS Device Daemon — runs on your workstation (systemd service).
+"""JARVIS Device Daemon — runs on your workstation (systemd service).
 
 Provides:
 - Wake-on-LAN (WoL) magic packet
@@ -35,7 +35,7 @@ WOUL_BROADCAST_IP = os.getenv("WOUL_BROADCAST_IP", "192.168.1.255")
 WOUL_MAC = os.getenv("WOUL_MAC", "AA:BB:CC:DD:EE:FF")
 WORKSTATION_SESSION_ID = os.getenv("WORKSTATION_SESSION_ID", "1")
 
-app = FastAPI(title="JARVIS-FOSS Device Daemon")
+app = FastAPI(title="JARVIS Device Daemon")
 
 
 def verify_signature(body: bytes, signature: Optional[str]) -> bool:

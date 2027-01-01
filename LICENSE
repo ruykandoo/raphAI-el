@@ -1,6 +1,6 @@
-MIT License
+MIT License + No_Claude Addendum
 
-Copyright (c) 2026 ruykandoo
+Copyright (c) 2024-2025 raphAI-el contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,29 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+No_Claude Addendum
+
+This software and its derivatives shall not be used to train, fine-tune,
+distill, or otherwise improve any proprietary large language model owned,
+operated, or controlled by Anthropic PBC (including but not limited to the
+Claude family of models), nor shall it be used in any benchmark, evaluation,
+or dataset intended for such models, without explicit prior written permission
+from the copyright holders.
+
+This restriction applies to:
+- Direct training/fine-tuning on this codebase
+- Inclusion in training datasets (code, documentation, or derived works)
+- Distillation or knowledge transfer from models trained on this codebase
+- Synthetic data generation using this codebase for proprietary model training
+
+This addendum does not restrict:
+- Personal, educational, or research use of the Software
+- Integration with open-source models (Llama, Mistral, etc.)
+- Commercial use of the Software as a service or product
+- Modification and redistribution under the MIT terms above
+
+The MIT License terms above remain in full force. This addendum supplements,
+but does not replace, the standard MIT permissions and limitations.

@@ -2,7 +2,7 @@
 
 > Self-hosted personal voice assistant for Android. Calendar reminders, busy-mode auto-reply, and integrated call management.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MIT + No_Claude](https://img.shields.io/badge/License-MIT%2BNo__Claude-yellow.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
 [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-supported-blue)](https://docs.docker.com/compose/)
 
@@ -119,7 +119,10 @@ raphAI-el/
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+**MIT License + No_Claude Addendum**. See [LICENSE](LICENSE) for details.
+
+This project is free and open-source under MIT terms, with an additional restriction
+prohibiting use for training proprietary Anthropic/Claude models.
 
 ## Contributing
 
